@@ -37,13 +37,13 @@ class DieFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        throwDie()
-        view.setOnClickListener{
-            throwDie()
-        }
+        rollDie()
+//        view.setOnClickListener{
+//          //  rollDie()
+//        }
     }
 
-    fun throwDie() {
+    fun rollDie() {
         dieTextView.text = Random.nextInt(1,dieSides + 1).toString()
     }
 }
