@@ -12,7 +12,14 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        if(supportFragmentManager.findFragmentById(R.id.fragmentContainerView) == null) {
+         //   val dieFragment = DieFragment.newInstance(20)
+            supportFragmentManager.beginTransaction()
+                .add(R.id.fragmentContainerView, DieFragment.newInstance(20))
+                .commit()
+        }
         findViewById<Button>(R.id.rollDiceButton).setOnClickListener {
+//            dieFragment.rollDie()
             supportFragmentManager.findFragmentById(R.id.fragmentContainerView)?.run {
                 (this as DieFragment).rollDie()
 
